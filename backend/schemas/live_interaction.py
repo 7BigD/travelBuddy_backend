@@ -22,7 +22,6 @@ class LiveInteractionResponse(BaseModel):
     """Schema for live interaction response."""
 
     id: int
-    user_id: str
     interaction_type: str
     content: str
     response: Optional[str] = None

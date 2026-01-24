@@ -25,7 +25,6 @@ class TravelBookResponse(BaseModel):
     """Schema for travel book response."""
 
     id: int
-    user_id: str
     title: str
     description: Optional[str] = None
     cover_image_url: Optional[str] = None

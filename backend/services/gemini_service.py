@@ -17,7 +17,7 @@ class GeminiService:
     async def generate_content(
         self,
         prompt: str,
-        model: str = "gemini-pro",
+        model: str = "gemini-1.5-pro",
     ) -> Optional[str]:
         """
         Generate content using Gemini API.

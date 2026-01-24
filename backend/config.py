@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
     SUPABASE_URL: str
+    SUPABASE_KEY: str
     GEMINI_KEY: str
 
     model_config = SettingsConfigDict(

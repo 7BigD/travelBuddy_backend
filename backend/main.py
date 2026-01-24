@@ -10,15 +10,6 @@ from .routers import (
     live_interactions_router,
     travel_books_router,
 )
-from .database import init_db
-from .models import (
-    Session,
-    Trip,
-    Favorite,
-    TripPlan,
-    LiveInteraction,
-    TravelBook,
-)  # Import models to register them
 
 app = FastAPI(
     title="TravelBuddy Backend",
@@ -45,10 +36,6 @@ app.include_router(
 app.include_router(travel_books_router, prefix="/api/travel-books", tags=["travel-books"])
 
 
-@app.on_event("startup")
-async def startup_event():
-    """Initialize database on startup."""
-    await init_db()
 
 
 @app.get("/")
