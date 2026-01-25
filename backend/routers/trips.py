@@ -1,6 +1,5 @@
 """Trips router."""
 
-import uuid
 from typing import List
 
 from fastapi import APIRouter, HTTPException, status
@@ -40,8 +39,6 @@ def create_trip(payload: TripCreate):
     """Create a new trip."""
     supabase = get_supabase()
     data = payload.model_dump(exclude={"description"}, by_alias=False)
-    if not data.get("session_id"):
-        data["session_id"] = str(uuid.uuid4())
 
     res = supabase.table("trips").insert(data).execute()
     return res.data[0]
