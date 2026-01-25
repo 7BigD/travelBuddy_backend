@@ -102,27 +102,30 @@ def _map_poi(item: dict) -> POI:
 def import_links(payload: ImportLinksRequest):
     """Import links and create favorites."""
     supabase = get_supabase()
-    created_links: List[LinkItem] = []
-    extracted_pois: List[POI] = []
-
+    insert_payload: List[dict] = []
     for url in payload.urls:
-        title, description = _scrape_url_metadata(url)
-        insert_data = {
-            "url": url,
-            "title": title,
-            "description": description,
-        }
-        res = supabase.table("favorites").insert(insert_data).execute()
-        if res.data:
-            data = res.data[0] if isinstance(res.data, list) and res.data else res.data
-            link_item = _map_favorite_to_link(data)
-            created_links.append(link_item)
-            extracted_pois.append(_map_favorite_to_poi(data))
+        insert_payload.append(
+            {
+                "url": url,
+                "title": None,
+                "description": None,
+            }
+        )
 
-    if not created_links:
+    if not insert_payload:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Import failed"
         )
+
+    res = supabase.table("favorites").insert(insert_payload).execute()
+    if not res.data:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Import failed"
+        )
+
+    records = res.data if isinstance(res.data, list) else [res.data]
+    created_links = [_map_favorite_to_link(item) for item in records]
+    extracted_pois = [_map_favorite_to_poi(item) for item in records]
 
     return ImportLinksResponse(links=created_links, extractedPOIs=extracted_pois)
 

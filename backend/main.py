@@ -6,6 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from .routers import (
     trips_router,
     favorites_router,
+    links_router,
+    inbox_router,
+    library_router,
     trip_plans_router,
     live_interactions_router,
     travel_books_router,
@@ -29,6 +32,9 @@ app.add_middleware(
 # Register routers
 app.include_router(trips_router, prefix="/api/trips", tags=["trips"])
 app.include_router(favorites_router, prefix="/api/favorites", tags=["favorites"])
+app.include_router(links_router, prefix="/api/links", tags=["links"])
+app.include_router(inbox_router, prefix="/api/inbox", tags=["inbox"])
+app.include_router(library_router, prefix="/api/library", tags=["library"])
 app.include_router(trip_plans_router, prefix="/api/trip-plans", tags=["trip-plans"])
 app.include_router(
     live_interactions_router, prefix="/api/live-interactions", tags=["live-interactions"]
