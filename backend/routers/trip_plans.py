@@ -117,7 +117,7 @@ Only return the JSON array, no additional text."""
 
     # Call Gemini
     try:
-        response_text = asyncio.run(gemini.generate_content(prompt, model="gemini-1.5-pro"))
+        response_text = asyncio.run(gemini.generate_content(prompt, model="gemini-3-flash-preview"))
         if not response_text:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
