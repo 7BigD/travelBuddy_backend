@@ -1,19 +1,16 @@
 """Trip Plan API schemas."""
 
 from datetime import datetime
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 
 
 class TripPlanCreate(BaseModel):
     """Schema for creating a trip plan."""
 
-    trip_id: str
-    day_number: int
-    title: Optional[str] = None
-    description: Optional[str] = None
-    start_time: Optional[datetime] = None
-    end_time: Optional[datetime] = None
+    trip_id: Optional[str] = None
+    plan_content: Dict[str, Any]
+    model: Optional[str] = None
 
 
 class TripPlanGenerateRequest(BaseModel):
@@ -27,25 +24,19 @@ class TripPlanGenerateRequest(BaseModel):
 class TripPlanUpdate(BaseModel):
     """Schema for updating a trip plan."""
 
-    day_number: Optional[int] = None
-    title: Optional[str] = None
-    description: Optional[str] = None
-    start_time: Optional[datetime] = None
-    end_time: Optional[datetime] = None
+    trip_id: Optional[str] = None
+    plan_content: Optional[Dict[str, Any]] = None
+    model: Optional[str] = None
 
 
 class TripPlanResponse(BaseModel):
     """Schema for trip plan response."""
 
     id: str
-    trip_id: str
-    day_number: int
-    title: Optional[str] = None
-    description: Optional[str] = None
-    start_time: Optional[datetime] = None
-    end_time: Optional[datetime] = None
+    trip_id: Optional[str] = None
+    plan_content: Dict[str, Any]
+    model: Optional[str] = None
     created_at: datetime
-    updated_at: datetime
 
     class Config:
         from_attributes = True
