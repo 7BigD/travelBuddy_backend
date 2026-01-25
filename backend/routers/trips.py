@@ -1,6 +1,6 @@
 """Trips router."""
 
-import uuid
+from datetime import datetime
 from typing import List
 
 from fastapi import APIRouter, HTTPException, status
@@ -40,8 +40,12 @@ def create_trip(payload: TripCreate):
     """Create a new trip."""
     supabase = get_supabase()
     data = payload.model_dump(exclude={"description"}, by_alias=False)
-    if not data.get("session_id"):
-        data["session_id"] = str(uuid.uuid4())
+    # Supabase client JSON-encodes the payload; Python datetime objects are not JSON serializable.
+    # Also, our Supabase schema typically uses `date` columns, so store YYYY-MM-DD when possible.
+    if isinstance(data.get("start_date"), datetime):
+        data["start_date"] = data["start_date"].date().isoformat()
+    if isinstance(data.get("end_date"), datetime):
+        data["end_date"] = data["end_date"].date().isoformat()
 
     res = supabase.table("trips").insert(data).execute()
     return res.data[0]
@@ -52,6 +56,10 @@ def update_trip(trip_id: str, payload: TripUpdate):
     """Update a trip."""
     supabase = get_supabase()
     update_data = payload.model_dump(exclude_unset=True, exclude={"description"}, by_alias=False)
+    if isinstance(update_data.get("start_date"), datetime):
+        update_data["start_date"] = update_data["start_date"].date().isoformat()
+    if isinstance(update_data.get("end_date"), datetime):
+        update_data["end_date"] = update_data["end_date"].date().isoformat()
     res = (
         supabase.table("trips")
         .update(update_data)
